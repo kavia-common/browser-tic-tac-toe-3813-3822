@@ -1,104 +1,304 @@
-/* CSS Variables for Theme Management */
 :root {
-  /* Light theme colors */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --text-primary: #282c34;
-  --text-secondary: #61dafb;
-  --border-color: #e9ecef;
-  --button-bg: #007bff;
-  --button-text: #ffffff;
+  --ttt-primary: #2563EB;
+  --ttt-secondary: #F59E0B;
+  --ttt-success: #F59E0B;
+  --ttt-error: #EF4444;
+  --ttt-bg: #f9fafb;
+  --ttt-surface: #ffffff;
+  --ttt-text: #111827;
+  --ttt-muted: #6B7280;
+  --ttt-gradient-from: #3b82f6;
+  --ttt-gradient-to: #f3f4f6;
 }
 
 [data-theme="dark"] {
-  /* Dark theme colors */
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #282c34;
-  --text-primary: #ffffff;
-  --text-secondary: #61dafb;
-  --border-color: #404040;
-  --button-bg: #0056b3;
-  --button-text: #ffffff;
+  --ttt-bg: #141a21;
+  --ttt-surface: #23272f;
+  --ttt-text: #f3f4f6;
+  --ttt-muted: #60a5fa;
+}
+
+body {
+  background: linear-gradient(120deg, var(--ttt-gradient-from)10% , var(--ttt-gradient-to) 92%);
+  min-height: 100vh;
 }
 
 .App {
   text-align: center;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background: none;
   min-height: 100vh;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  color: var(--ttt-text);
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  transition: color 0.3s;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: var(--bg-secondary);
-  min-height: 100vh;
+.ttt-header {
+  margin-top: 0;
+  background: transparent;
+  padding: 2.5rem 1rem 0.5rem 1rem;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: var(--text-primary);
-  transition: background-color 0.3s ease;
+  min-height: min(25vh, 160px);
   position: relative;
 }
 
-.App-link {
-  color: var(--text-secondary);
-  transition: color 0.3s ease;
+.ttt-title {
+  font-size: 2.5rem;
+  color: var(--ttt-primary);
+  letter-spacing: 0.03em;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--ttt-primary) 90%, var(--ttt-secondary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
 }
 
 .theme-toggle {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  background-color: var(--button-bg);
-  color: var(--button-text);
+  top: 30px;
+  right: 3vw;
+  background: linear-gradient(90deg,var(--ttt-primary) 85%, var(--ttt-secondary) 135%);
+  color: #fff;
   border: none;
   border-radius: 8px;
-  padding: 10px 20px;
-  font-size: 14px;
+  padding: 7px 18px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  box-shadow: 0 2px 12px 0 rgba(37,99,235,.08);
+  outline: none;
 }
 
-.theme-toggle:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-  opacity: 0.9;
+.theme-toggle:hover, .ttt-btn:hover, .ttt-square:focus {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 4px 20px 0 rgba(37,99,235,0.07);
+  opacity: 0.97;
 }
 
-.theme-toggle:active {
-  transform: translateY(0);
+.theme-toggle:active,
+.ttt-btn:active, .ttt-square:active {
+  transform: none;
+  opacity: .90;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  min-height: 60vh;
+}
+
+.ttt-board-container {
+  margin: 0 auto 1.5rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--ttt-surface) 80%, var(--ttt-bg) 100%);
+  padding: 3vw;
+  min-width: 270px;
+  min-height: 270px;
+  width: fit-content;
+  box-shadow: 0 4px 24px 0 rgba(37,99,235,0.07), 0 1.5px 3px 0 rgba(245,158,11,0.07);
+  position: relative;
+}
+
+.ttt-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 312px;
+  height: 312px;
+  background: var(--ttt-surface);
+  border-radius: 16px;
+  padding: 0;
+  box-shadow: 0 2.5px 15px 0 rgba(37,99,235,.09);
+  outline: 2px solid var(--ttt-primary);
+  outline-offset: 0.5px;
+}
+
+.ttt-row {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 33.333%;
+}
+
+.ttt-square {
+  flex: 1 1 33%;
+  aspect-ratio: 1/1;
+  font-size: 2.7em;
+  font-weight: bold;
+  color: var(--ttt-text);
+  background: none;
+  border: 1.7px solid var(--ttt-primary);
+  border-radius: 7.5px;
+  margin: 4.5px;
+  box-shadow: 0 2px 8px 0 rgba(37,99,235,0.03);
+  cursor: pointer;
+  transition: 
+      color 0.1s, 
+      background 0.18s,
+      box-shadow 0.2s, 
+      border-color 0.15s;
+  outline: none;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 2.2px 7px rgba(59,130,246,.10);
+}
+
+.ttt-square[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ttt-square.ttt-win {
+  background: linear-gradient(90deg, var(--ttt-success)11%, #fff0 120%);
+  color: var(--ttt-error);
+  border-color: var(--ttt-error);
+  text-shadow: 0 3px 9px rgba(234,88,12,.07);
+  animation: ttt-blink 1.2s steps(2, jump-none) infinite;
+}
+@keyframes ttt-blink {
+  50% {
+    filter: brightness(1.25) saturate(1.14);
+    background: linear-gradient(90deg, var(--ttt-success)50%, #fff 100%);
   }
-  to {
-    transform: rotate(360deg);
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 600px) {
+  .ttt-board {
+    width: 98vw;
+    height: 98vw;
+    max-width: 350px;
+    max-height: 350px;
+    min-width: 220px;
+    min-height: 220px;
+  }
+  .ttt-board-container {
+    padding: 1vw;
   }
 }
 
-/* Responsive design for mobile */
-@media (max-width: 768px) {
-  .theme-toggle {
-    top: 10px;
-    right: 10px;
-    padding: 8px 16px;
-    font-size: 12px;
-  }
+/* Controls/Status section */
+.ttt-controls {
+  margin: 0 auto;
+  background: var(--ttt-surface);
+  border-radius: 14px;
+  padding: 1.2rem 1.5rem 1.2rem 1.5rem;
+  box-shadow: 0 1.5px 12px 0 rgba(245,158,11,0.04);
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  max-width: 360px;
+  align-items: center;
+  gap: 9px;
+}
+
+.ttt-status {
+  font-size: 1.25em;
+  font-weight: 600;
+  color: var(--ttt-primary);
+  padding-bottom: 0.2em;
+}
+
+.ttt-action-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.ttt-btn {
+  background: linear-gradient(90deg, var(--ttt-primary) 68%, var(--ttt-secondary) 107%);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 5.5px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.22s, transform 0.1s;
+  outline: none;
+}
+
+.ttt-btn-active {
+  border: 2px solid var(--ttt-secondary);
+  color: var(--ttt-secondary);
+  background: #ffffff;
+}
+
+.ttt-label {
+  font-weight: 500;
+  font-size: 1em;
+  color: var(--ttt-muted);
+  margin-left: 4px;
+}
+
+.ttt-select {
+  border: 1px solid var(--ttt-primary);
+  border-radius: 0.45em;
+  padding: 0.24em 0.5em;
+  font-size: 1em;
+  background: var(--ttt-surface);
+  color: var(--ttt-primary);
+}
+
+.ttt-select:disabled {
+  color: #a9adc3;
+}
+
+.ttt-history-details {
+  width: 100%;
+  margin-top: 0.7em;
+}
+
+.ttt-history-summary {
+  font-weight: 600;
+  color: var(--ttt-muted);
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.ttt-history-list {
+  padding-left: 1.2em;
+  margin: 0.5em 0 0.2em 0;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.ttt-history-btn {
+  font-size: 0.95em;
+  margin: 2px 0;
+  border-radius: 5px;
+  background: var(--ttt-bg);
+  transition: background 0.19s;
+  color: var(--ttt-primary);
+  padding: 4px 13px;
+}
+
+.ttt-hint { margin-top: 0.4em; }
+
+.ttt-footer {
+  margin-top: 2.7em;
+  margin-bottom: 0.7em;
+  font-size: 1em;
+  color: var(--ttt-muted);
+  opacity: 0.98;
+}
+
+.App-link {
+  color: var(--ttt-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  transition: color 0.2s;
 }

@@ -1,82 +1,89 @@
-# Lightweight React Template for KAVIA
+# Tic Tac Toe React Frontend
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+A modern, browser-based Tic Tac Toe game implemented with React and styled in the Ocean Professional theme.
 
-## Features
+---
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+## 🎮 Features
 
-## Getting Started
+- **Modern & Responsive UI**: Clean, mobile-friendly design with smooth transitions and subtle gradients.
+- **Ocean Professional Theme**: Blue and amber accents, subtle gradients, minimal design.
+- **3x3 Grid Board**: Centered, accessible board with keyboard navigation (Tab/Arrows), ARIA roles.
+- **Game Logic**: Tracks X/O turns, win and draw detection, highlights the winning line.
+- **Controls**: 
+  - Restart button (game reset)
+  - Mode selector (Player vs Player enabled, Player vs Computer coming soon)
+  - Move history with time-travel (navigate previous board states)
+- **Accessibility**: ARIA support, keyboard-friendly, focus visible on cells and controls.
+- **No Backend Required**: Fully standalone, operates entirely in the browser.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🚀 Getting Started
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Prerequisites
 
-### `npm test`
+- [Node.js](https://nodejs.org/) (v14 or newer recommended)
+- [npm](https://www.npmjs.com/)
 
-Launches the test runner in interactive watch mode.
+### Development
 
-### `npm run build`
+1. **Install dependencies:**
+    ```bash
+    npm install
+    ```
+2. **Start the Dev Server:**
+    ```bash
+    npm start
+    ```
+    This will open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. **Build for production:**
+    ```bash
+    npm run build
+    ```
 
-## Customization
+4. **(Optional) Run tests:**
+    ```bash
+    npm test
+    ```
 
-### Colors
+---
 
-The main brand colors are defined as CSS variables in `src/App.css`:
+## 🖌️ Customization & Theme
 
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
-```
+- Main theme variables (colors, spacing) are in [`src/App.css`](src/App.css)
+- To adjust the Ocean Professional style, update the CSS variables at the top of `App.css`.
 
-### Components
+---
 
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
+## 💻 Features Overview
 
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
+- **Board**: Click or use keyboard to mark cells. Win line is highlighted.
+- **Move History**: Review or return to prior moves.
+- **Controls**: Restart game, mode switching (mode stub for AI).
+- **Accessibility**: ARIA grid roles, strong color contrast, keyboard navigation throughout.
 
-## Learn More
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📝 Structure
 
-### Code Splitting
+- `src/components/Board.js` – The 3x3 game board
+- `src/components/Square.js` – Individual cell
+- `src/components/StatusBar.js` – Controls and status display
+- `src/App.js` – Assembles UI, manages overall state and logic
+- `src/App.css` – All theme/styling
+- `src/index.js` – App entrypoint
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## ℹ️ Environment Variables
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Reads from `.env` for standard React environment variables (e.g., `REACT_APP_NODE_ENV`). No backend/API URLs required for operation.
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🎨 Credits
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Theme: **Ocean Professional** (primary `#2563EB`, secondary `#F59E0B`, error `#EF4444`, background `#f9fafb`, surface `#ffffff`, text `#111827`)<br>
+Based on minimal React template by KAVIA.
